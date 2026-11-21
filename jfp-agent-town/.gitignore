@@ -1,0 +1,20 @@
+# Client information stays on the director's computer (DECISIONS D5)
+status/
+outputs/
+approvals/
+tasks/
+data/
+agents/**/notes.md
+agents/**/NOTES.md
+
+# Local secrets and settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Photos used only to describe a look (PLAN Phase 5): never committed
+reference-photos/
+
+# System files
+.DS_Store
+node_modules/
