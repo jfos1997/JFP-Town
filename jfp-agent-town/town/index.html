@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Town Layouts</title>
+<style>
+  :root { --bg:#0d0d0d; --panel:#181818; --text:#ffffff; --muted:#a6a6a6; --line:#545454; --accent:#8a1c2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { padding:24px 16px 8px; max-width:1240px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; letter-spacing:.02em; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:1240px; margin:0 auto; padding:8px 16px 48px; display:grid; gap:28px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .bar { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .tag { background:var(--accent); color:#fff; font-weight:700; padding:2px 10px; border-radius:3px; }
+  .bar h2 { font-size:16px; margin:0; }
+  .bar span.note { color:var(--muted); flex:1 1 300px; }
+  .check { font-size:13px; color:#9fd18b; }
+  .check.bad { color:#ff8a8a; }
+  canvas { display:block; width:100%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges; }
+</style>
+</head>
+<body>
+<header>
+  <h1>JFP Studios Agent Town · Phase 1 · pick a layout</h1>
+  <p>Three quick, low-detail drafts of the empty town. Ten houses, the town hall, a fountain, open yards in front of every door. Nobody lives here yet.</p>
+</header>
+<main id="main"></main>
+<script src="town.js"></script>
+<script>
+  const info = {
+    A: ['Grand Square', 'A big cobbled square at the centre. Four houses above it, four beside it, two on the south avenue.'],
+    B: ['Main Street', 'The town hall crowns a long boulevard. Houses sit in rows along two cross streets.'],
+    C: ['Village Green', 'An oval lane around a lawn with the fountain in the middle. Houses ring the green.']
+  };
+  const main = document.getElementById('main');
+  for (const L of JFPTown.LAYOUTS) {
+    const s = document.createElement('section');
+    s.innerHTML = `<div class="bar"><span class="tag">${L.id}</span><h2>${info[L.id][0]}</h2><span class="note">${info[L.id][1]}</span><span class="check"></span></div>`;
+    const c = document.createElement('canvas');
+    s.appendChild(c); main.appendChild(s);
+    const town = JFPTown.renderTown(c, L);
+    const ok = town.reachable.filter(Boolean).length, total = town.reachable.length;
+    const chk = s.querySelector('.check');
+    chk.textContent = ok === total ? `✓ all ${total - 1} front doors + town hall connected by path` : `✗ ${total - ok} door(s) not connected`;
+    if (ok !== total) chk.classList.add('bad');
+  }
+</script>
+</body>
+</html>

@@ -19,9 +19,14 @@ Source: "PERSONAL BRAND COLORS.png" in the Drive folder *JORDI'S BRAND GUIDELINE
 **D5 · 11/21/2026 · Client data stays off GitHub**
 A `.gitignore` keeps runtime data (status, outputs, approvals, agent notes, local settings) out of the repository. Only code, art and planning files are committed.
 
+**D6 · 11/29/2026 · Phase 1 started on the director's instruction ("Start the town")**
+Style guide saved as STYLE-GUIDE.md. Three empty-town drafts built in code. All art so far is drawn from scratch in code, so there is no licence to record. Bloody Mary is drawn as #8A1C2B as a stand-in until O2 is answered.
+
 ## Open (need the director's answer)
 
-- **O1 · Where the build runs.** The cloud session can't reach the director's computer (no folder is shared). Option A: run the build in Claude Code on the director's computer (recommended). Option B: share a folder from the Claude desktop app (Settings → Claude Code → Remote Control). Until then, files are built in the cloud copy of the repo and pushed to branch `claude/ai-village-setup-pl85oc`.
+- **O10 · Pick a town layout:** A Grand Square, B Main Street or C Village Green (see `town/drafts/`).
+
+- **O1 · Where the build runs.** The cloud session can't reach the director's computer (no folder is shared). Option A: run the build in Claude Code on the director's computer (recommended). Option B: share a folder from the Claude desktop app (Settings → Claude Code → Remote Control). Until then, files are built in the cloud copy of the repo and pushed to the session's working branch (currently `claude/focused-feynman-y7s17r`).
 - **O2 · Bloody Mary hex code**, and whether gold is a brand colour.
 - **O3 · Usage policy.** Proposed: walking, worker chats, note swaps and meeting animations are plain code that never calls Claude. Claude runs only when the director gives a task or calls a meeting.
 - **O4 · Helper uses the official `claude` command-line tool** under the subscription login, never the developer kit with copied credentials. Current Anthropic terms to be checked in Phase 0.
